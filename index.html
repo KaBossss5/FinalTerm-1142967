@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FinalTerm-1142967-松岡陽翔</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>9路圍棋</h1>
+      <p>Final Term Project</p>
+    </header>
+
+    <section class="panel">
+      <h2>遊戲設定</h2>
+
+      <div class="settings">
+        <label>
+          對戰模式
+          <select id="mode">
+            <option value="pvp">雙人對戰</option>
+            <option value="cpu">人機對戰</option>
+          </select>
+        </label>
+
+        <label id="difficultyBox">
+          CPU難度
+          <select id="difficulty">
+            <option value="easy">Easy</option>
+            <option value="normal" selected>Normal</option>
+            <option value="hard">Hard</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="buttons">
+        <button id="restart">重新開始</button>
+        <button id="pass">跳過（Pass）</button>
+        <button id="sound">音效：ON</button>
+      </div>
+    </section>
+
+    <section class="game-panel">
+      <div class="info">
+        <div>
+          <span>目前回合</span>
+          <strong id="turn">黑棋</strong>
+        </div>
+        <div>
+          <span>黑棋提子</span>
+          <strong id="blackCaptures">0</strong>
+        </div>
+        <div>
+          <span>白棋提子</span>
+          <strong id="whiteCaptures">0</strong>
+        </div>
+      </div>
+
+      <div id="status" class="status">
+        黑棋先行
+      </div>
+
+      <div class="board-wrapper">
+        <div id="board" class="board"></div>
+      </div>
+
+      <div class="legend">
+        <span><i class="black-dot"></i> 黑棋</span>
+        <span><i class="white-dot"></i> 白棋</span>
+      </div>
+    </section>
+
+    <section class="panel rules">
+      <h2>遊戲規則</h2>
+      <ul>
+        <li>黑棋先行，雙方輪流下棋。</li>
+        <li>將對方棋子完全包圍即可提子。</li>
+        <li>不能下在沒有氣的地方。</li>
+        <li>雙方連續Pass，遊戲結束。</li>
+      </ul>
+    </section>
+
+    <footer>
+      FinalTerm - 9路圍棋 Web Game
+    </footer>
+  </div>
+
+  <audio id="bgm" src="sounds/bgm.mp3" loop></audio>
+  <audio id="stoneSound" src="sounds/stone.mp3"></audio>
+
+  <!-- 困難模式確認視窗 -->
+  <div id="hardConfirmArea" class="hard-confirm-overlay hidden">
+      <div class="hard-confirm-box">
+          <h1>⚠️ 警告 ⚠️</h1>
+          <h2>你確定要挑戰困難模式嗎？</h2>
+          <p>做好心理準備了嗎？</p>
+          <p>開始後就不能反悔了！</p>
+
+          <div class="hard-confirm-buttons">
+              <button id="confirmHardBtn">接受挑戰</button>
+              <button id="cancelHardBtn">還是算了</button>
+          </div>
+      </div>
+  </div>
+  <!-- リザルト画面 -->
+  <div id="resultOverlay" class="result-overlay hidden">
+      <div class="result-panel">
+          <h1>GAME RESULT</h1>
+  
+          <h2 id="resultWinner">黑棋獲勝！</h2>
+  
+          <div class="result-scores">
+              <p id="resultBlack">黑棋：0 分</p>
+              <p id="resultWhite">白棋：0 分</p>
+          </div>
+
+          <button id="resultRestart">再玩一次</button>
+      </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
